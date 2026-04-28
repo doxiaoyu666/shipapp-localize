@@ -1,0 +1,34 @@
+{
+  "name": "@shipapp/localize",
+  "version": "0.1.0",
+  "description": "Scan, extract, and auto-translate iOS app strings — one command to localize your app into 40 languages.",
+  "main": "dist/cli.js",
+  "bin": {
+    "shipapp-localize": "dist/cli.js",
+    "shipapp-localize-mcp": "dist/mcp.js"
+  },
+  "scripts": {
+    "build": "esbuild src/cli.ts --bundle --platform=node --target=node18 --outfile=dist/cli.js --format=cjs && esbuild src/mcp/server.ts --bundle --platform=node --target=node18 --outfile=dist/mcp.js --format=cjs",
+    "dev": "tsx src/cli.ts",
+    "lint": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "keywords": ["ios", "localization", "xcstrings", "swift", "translate", "i18n", "cli"],
+  "author": "",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "ora": "^5.4.1",
+    "yargs": "^17.7.2",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/yargs": "^17.0.0",
+    "esbuild": "^0.20.0",
+    "tsx": "^4.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^4.1.5"
+  }
+}
