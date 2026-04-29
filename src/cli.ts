@@ -4,6 +4,7 @@ import { hideBin } from 'yargs/helpers';
 import { scanCommand } from './commands/scan';
 import { extractCommand } from './commands/extract';
 import { statusCommand } from './commands/status';
+import { pruneCommand } from './commands/prune';
 
 yargs(hideBin(process.argv))
   .scriptName('shipapp-localize')
@@ -11,6 +12,7 @@ yargs(hideBin(process.argv))
   .command(scanCommand)
   .command(extractCommand)
   .command(statusCommand)
+  .command(pruneCommand)
   .demandCommand(1, 'Please specify a command')
   .strict()
   .help()
